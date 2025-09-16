@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exploradores de Mundos Posibles</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 2px solid #eee;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: #222;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .filters {
+            display: grid;
+            gap: 10px;
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .filters input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            color: #222;
+        }
+
+        .card p {
+            margin: 0 0 15px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .card a {
+            display: inline-block;
+            text-decoration: none;
+            background: #0073e6;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .card a:hover {
+            background: #005bb5;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #888;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Banner -->
+    <div class="banner">
+        <img src="banner.png" alt="Exploradores de Mundos Posibles - Banner">
+    </div>
+
+    <!-- Encabezado -->
+    <header>
+        <h1>Exploradores de Mundos Posibles</h1>
+        <p>Ruta de Laboratorios de Medios Educativos 2025</p>
+    </header>
+
+    <!-- Filtros -->
+    <div class="filters">
+        <input type="text" id="filterProject" placeholder="Buscar por nombre de proyecto">
+        <input type="text" id="filterSchool" placeholder="Buscar por institución educativa">
+    </div>
+
+    <!-- Listado de proyectos -->
+    <div class="projects" id="projectsList">
+        <div class="card" data-project="Cuidadores del planeta"
+            data-school="Institución Educativa República Dominicana">
+            <h2>Cuidadores del planeta</h2>
+            <p><strong>Institución:</strong> Institución Educativa República Dominicana</p>
+            <a href="cuidadores.html">Ver proyecto</a>
+        </div>
+        <div class="card" data-project="Voces del agua" data-school="Institución Educativa La Primavera">
+            <h2>Voces del agua</h2>
+            <p><strong>Institución:</strong> Institución Educativa La Primavera</p>
+            <a href="voces.html">Ver proyecto</a>
+        </div>
+        <div class="card" data-project="Historias invisibles" data-school="Colegio Técnico Industrial Medellín">
+            <h2>Historias invisibles</h2>
+            <p><strong>Institución:</strong> Colegio Técnico Industrial Medellín</p>
+            <a href="historias.html">Ver proyecto</a>
+        </div>
+    </div>
+
+    <script>
+        const filterProject = document.getElementById('filterProject');
+        const filterSchool = document.getElementById('filterSchool');
+        const projectsList = document.getElementById('projectsList');
+        const cards = projectsList.getElementsByClassName('card');
+
+        function filtrar() {
+            const queryProject = filterProject.value.toLowerCase();
+            const querySchool = filterSchool.value.toLowerCase();
+            let visibleCount = 0;
+
+            Array.from(cards).forEach(card => {
+                const project = card.dataset.project.toLowerCase();
+                const school = card.dataset.school.toLowerCase();
+
+                if (project.includes(queryProject) && school.includes(querySchool)) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Mensaje si no hay resultados
+            let noResults = document.querySelector('.no-results');
+            if (visibleCount === 0) {
+                if (!noResults) {
+                    noResults = document.createElement('div');
+                    noResults.className = 'no-results';
+                    noResults.textContent = 'No se encontraron proyectos con los filtros aplicados.';
+                    projectsList.appendChild(noResults);
+                }
+            } else {
+                if (noResults) noResults.remove();
+            }
+        }
+
+        filterProject.addEventListener('input', filtrar);
+        filterSchool.addEventListener('input', filtrar);
+    </script>
+</body>
+
+</html>
